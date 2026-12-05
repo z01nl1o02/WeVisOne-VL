@@ -1589,6 +1589,12 @@ def parse_args() -> argparse.Namespace:
         default=int(os.environ.get("PORT", "8080")),
     )
     parser.add_argument("--share", action="store_true")
+    parser.add_argument(
+        "--dtype",
+        default=None,
+        choices=("bfloat16", "float16", "float32"),
+        help="override engine dtype (e.g. float16 for GPUs without bfloat16 support, such as Pascal)",
+    )
     parser.add_argument("--mock", action="store_true", help="skip model loading; return mock outputs for UI preview")
     return parser.parse_args()
 
@@ -1600,7 +1606,10 @@ def main() -> None:
     else:
         from wevisone_vl import WeVisOneVL
 
-        engine = WeVisOneVL(args.model, backend=args.backend, device=args.device)
+        engine_kwargs: Dict[str, Any] = {}
+        if args.dtype:
+            engine_kwargs["dtype"] = args.dtype
+        engine = WeVisOneVL(args.model, backend=args.backend, device=args.device, **engine_kwargs)
 
     demo = build_demo(engine)
     demo.queue()

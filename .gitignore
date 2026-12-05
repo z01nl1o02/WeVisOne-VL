@@ -4,6 +4,14 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.venv-gpu/
+
+# Locally-managed python, uv caches, HF cache and machine env scripts.
+.uv-python/
+.uv-cache/
+.hf_cache/
+setenv.sh
+setenv.bat
 dist/
 build/
 outputs/
